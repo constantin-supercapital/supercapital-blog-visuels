@@ -1,6 +1,6 @@
 (function(){try{
 var L=localStorage,K='sc-att',S=location.search,E=encodeURIComponent;
-function ok(){try{return !!(window.scConsent&&scConsent.autorise('mesure'))}catch(e){return false}}
+function ok(){try{if(window.scConsent)return !!scConsent.autorise('mesure');var c=JSON.parse(L.getItem('sc-consent'));return !!(c&&c.mesure&&Date.now()-c.date<1.57e10)}catch(e){return false}}
 function get(){try{return JSON.parse(L.getItem(K))||{}}catch(e){return {}}}
 function qp(s,k){var m=(s||'').match(new RegExp('[?&#]'+k+'=([^&#]*)'));return m?decodeURIComponent(m[1].replace(/\+/g,' ')):''}
 function canal(){var u=qp(S,'utm_source');if(u)return u+(qp(S,'utm_medium')?' / '+qp(S,'utm_medium'):'');var h='';try{h=document.referrer?new URL(document.referrer).hostname:''}catch(e){}return !h||h==location.hostname?'direct':h.replace(/^www\./,'')}
