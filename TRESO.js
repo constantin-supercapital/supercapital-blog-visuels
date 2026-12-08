@@ -1,10 +1,10 @@
 /* Super Capital - outil interactif de l'article « Financement de trésorerie PME » (financement-tresorerie-pme).
-   v1 (8 déc. 2026) : le lecteur choisit sa situation, chiffre son besoin et voit le financement adapté.
+   v1 (8 déc. 2026) ; v1.1 : balises div (les styles du texte riche ne s’appliquent plus) : le lecteur choisit sa situation, chiffre son besoin et voit le financement adapté.
    Remplace l'image repère SC-article-TRESO-1-…png. Textes et chiffres remplis dès l'insertion (pas de saut de mise en page).
    Le bouton transmet la situation et les chiffres au Typeform (champ caché simulation). */
 (function(){
 var css=".sct{color:#171b15;margin:2.5rem 0;padding:1.75rem;scroll-margin-top:6rem;background-image:linear-gradient(90deg,#171b1533 50%,#0000 0),linear-gradient(90deg,#171b1533 50%,#0000 0),linear-gradient(#171b1533 50%,#0000 0),linear-gradient(#171b1533 50%,#0000 0);background-size:10px 1px,10px 1px,1px 10px,1px 10px;background-position:0 0,0 100%,0 0,100% 0;background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;overflow-x:clip}"+
-".sct *{box-sizing:border-box}"+
+".sct *{box-sizing:border-box}.sct div,.sct span,.sct b{font-family:inherit;letter-spacing:normal}.sct{font-size:1rem;line-height:1.4}"+
 ".sct-ti{font-weight:700;text-transform:uppercase;font-size:1.45rem;line-height:1.15;letter-spacing:-.01em;margin:0 0 .5rem}.sct-ti:before{content:'/';color:#fe2e12}"+
 ".sct-sub{font-size:.85rem;opacity:.7;margin:0 0 1.25rem}"+
 ".sct-st{display:flex;align-items:baseline;gap:.5rem;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;margin:0 0 .6rem}.sct-st b{color:#fe2e12}"+
@@ -24,12 +24,12 @@ var css=".sct{color:#171b15;margin:2.5rem 0;padding:1.75rem;scroll-margin-top:6r
 ".sct-in{font-size:1rem;font-weight:700;line-height:1.4;margin:0 0 1rem;min-height:2.8em}.sct-in em{font-style:normal;color:#fe2e12}"+
 ".sct-rs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.25rem;padding-top:1rem;background-image:linear-gradient(90deg,#171b1533 50%,#0000 0);background-size:10px 1px;background-repeat:repeat-x;min-height:14.3rem}"+
 ".sct-k{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;opacity:.65;margin:0 0 .35rem}"+
-".sct-fi{font-weight:700;font-size:1.5rem;line-height:1.15;color:#fe2e12;margin:0 0 .5rem}.sct-fi small{display:block;font-size:.8rem;color:#171b15;opacity:.7;font-weight:500;margin-top:.35rem;line-height:1.35}"+
-".sct-li{margin:0;padding:0;list-style:none}.sct-li li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.75rem;padding:.5rem 0;font-size:.85rem;line-height:1.4;background-image:linear-gradient(90deg,#171b1526 50%,#0000 0);background-size:6px 1px;background-repeat:repeat-x;background-position:0 100%}"+
-".sct-li li:last-child{background:none}.sct-li li b{font-size:.72rem;text-transform:uppercase;letter-spacing:.02em}"+
-".sct-cta{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:1.5rem;padding:1.25rem 1.75rem;border:1px solid #fe2e12}.sct-cta p{margin:0;font-size:.85rem;line-height:1.45}.sct-cta p b{display:block;font-size:1rem;text-transform:uppercase;margin-bottom:.3rem}.sct-cta p b:before{content:'/';color:#fe2e12}.sct-cta .sc_btn-group{flex:none}"+
+".sct-fi{font-weight:700;font-size:1.5rem;line-height:1.15;color:#fe2e12;margin:0 0 .5rem}.sct-fi small{font-family:inherit;display:block;font-size:.8rem;color:#171b15;opacity:.7;font-weight:500;margin-top:.35rem;line-height:1.35}"+
+".sct-li{margin:0;padding:0}.sct-r{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.75rem;padding:.5rem 0;font-size:.85rem;line-height:1.4;background-image:linear-gradient(90deg,#171b1526 50%,#0000 0);background-size:6px 1px;background-repeat:repeat-x;background-position:0 100%}"+
+".sct-r:last-child{background:none}.sct-r b{font-size:.72rem;text-transform:uppercase;letter-spacing:.02em}"+
+".sct-cta{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:1.5rem;padding:1.25rem 1.75rem;border:1px solid #fe2e12}.sct-ct{margin:0;font-size:.85rem;line-height:1.45}.sct-ct b{display:block;font-size:1rem;text-transform:uppercase;margin-bottom:.3rem}.sct-ct b:before{content:'/';color:#fe2e12}.sct-cta .sc_btn-group{flex:none}"+
 ".sct-nt{font-size:.7rem;opacity:.6;margin:.9rem 0 0;line-height:1.4}"+
-"@media(max-width:767px){.sct{padding:1.1rem}.sct-ti{font-size:1.2rem}.sct-so{grid-template-columns:1fr 1fr}.sct-so button:last-child{grid-column:1/-1}.sct-so button{min-height:0}.sct-so button span{display:none}.sct-in{min-height:5.6em}.sct-li li{grid-template-columns:1fr;gap:.15rem}.sct-sub{margin-bottom:1rem}.sct-gr{grid-template-columns:1fr 1fr;min-height:7.4rem}.sct-rs{grid-template-columns:1fr;gap:.75rem;min-height:24rem}.sct-li li{grid-template-columns:5.5rem minmax(0,1fr)}.sct-cta{flex-direction:column;align-items:stretch;gap:.9rem;padding:1.1rem}.sct-cta .sc_btn-group{align-self:flex-start}}";
+"@media(max-width:767px){.sct{padding:1.1rem}.sct-ti{font-size:1.2rem}.sct-so{grid-template-columns:1fr 1fr}.sct-so button:last-child{grid-column:1/-1}.sct-so button{min-height:0}.sct-so button span{display:none}.sct-in{min-height:5.6em}.sct-sub{margin-bottom:1rem}.sct-gr{grid-template-columns:1fr 1fr;min-height:7.4rem}.sct-rs{grid-template-columns:1fr;gap:.75rem;min-height:24rem}.sct-r{grid-template-columns:5.5rem minmax(0,1fr)}.sct-cta{flex-direction:column;align-items:stretch;gap:.9rem;padding:1.1rem}.sct-cta .sc_btn-group{align-self:flex-start}}";
 var TF='https://b7owhpx8pxm.typeform.com/to/v5jJTXiR';
 function E(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' €'}
 /* Situations : champs [clé, libellé, unité, défaut, min, max, pas], calcul du besoin, phrase, financement, lignes */
@@ -67,12 +67,12 @@ var S=[
 ];
 function sim(){
  var w=document.createElement('div');w.className='sct';w.id='outil-financement';
- w.innerHTML='<p class="sct-ti">Quel financement pour votre manque de cash ?</p><p class="sct-sub">Choisissez votre situation et chiffrez votre besoin : l’outil vous montre le bon financement, et ce qu’il faut préparer.</p>'+
- '<p class="sct-st"><b>1</b> Votre situation</p><div class="sct-so">'+S.map(function(s,i){return '<button type="button" data-i="'+i+'"><b>'+s.t+'</b><span>'+s.h+'</span></button>'}).join('')+'</div>'+
- '<p class="sct-st"><b>2</b> Votre besoin, en chiffres</p><div class="sct-gr"></div>'+
- '<p class="sct-in"></p><div class="sct-rs"><div><p class="sct-k">Le financement adapté</p><p class="sct-fi"></p></div><ul class="sct-li"></ul></div>'+
- '<div class="sct-cta"><p><b>Trouver ce financement</b>Nous le cherchons parmi nos 40 banques partenaires, rémunérés au succès.</p><a class="sc_btn-group" href="'+TF+'" target="_blank" data-sc-cta="outil_financement"><div class="sc_btn-mark"></div><div class="sc_btn-mark"></div><div class="sc_btn-mark"></div><div class="sc_btn"><div class="sc_btn-label">Prendre RDV</div></div></a></div>'+
- '<p class="sct-nt">Ordres de grandeur pour orienter votre choix : le montant et les conditions dépendent de votre dossier et de votre banque.</p>';
+ w.innerHTML='<div class="sct-ti">Quel financement pour votre manque de cash ?</div><div class="sct-sub">Choisissez votre situation et chiffrez votre besoin : l’outil vous montre le bon financement, et ce qu’il faut préparer.</div>'+
+ '<div class="sct-st"><b>1</b> Votre situation</div><div class="sct-so">'+S.map(function(s,i){return '<button type="button" data-i="'+i+'"><b>'+s.t+'</b><span>'+s.h+'</span></button>'}).join('')+'</div>'+
+ '<div class="sct-st"><b>2</b> Votre besoin, en chiffres</div><div class="sct-gr"></div>'+
+ '<div class="sct-in"></div><div class="sct-rs"><div><div class="sct-k">Le financement adapté</div><div class="sct-fi"></div></div><div class="sct-li"></div></div>'+
+ '<div class="sct-cta"><div class="sct-ct"><b>Trouver ce financement</b>Nous le cherchons parmi nos 40 banques partenaires, rémunérés au succès.</div><a class="sc_btn-group" href="'+TF+'" target="_blank" data-sc-cta="outil_financement"><div class="sc_btn-mark"></div><div class="sc_btn-mark"></div><div class="sc_btn-mark"></div><div class="sc_btn"><div class="sc_btn-label">Prendre RDV</div></div></a></div>'+
+ '<div class="sct-nt">Ordres de grandeur pour orienter votre choix : le montant et les conditions dépendent de votre dossier et de votre banque.</div>';
  var q=function(s){return w.querySelector(s)},cur=1,V={},used=0;
  function push(){if(used++>40)return;var o={article:'financement-tresorerie-pme',situation:S[cur].k};try{if(typeof window.gtag==='function')window.gtag('event','blog_simulator_use',o);else{o.event='blog_simulator_use';(window.dataLayer=window.dataLayer||[]).push(o)}}catch(e){}}
  function fields(){var s=S[cur];q('.sct-gr').innerHTML=s.f.map(function(f){var v=V[f[0]]!=null?V[f[0]]:f[3];V[f[0]]=v;return '<div class="sct-f"><label title="'+f[1]+'">'+f[1]+'</label><div class="sct-v"><input inputmode="numeric" data-k="'+f[0]+'" value="'+(f[2]=='€'?Math.round(v).toLocaleString('fr-FR'):v)+'"><span>'+f[2]+'</span></div><input type="range" data-r="'+f[0]+'" min="'+f[4]+'" max="'+f[5]+'" step="'+f[6]+'" value="'+v+'"></div>'}).join('');
@@ -81,7 +81,7 @@ function sim(){
  function spec(k){return S[cur].f.filter(function(f){return f[0]==k})[0]}
  function fmt(k,n){return spec(k)[2]=='€'?Math.round(n).toLocaleString('fr-FR'):n}
  function paint(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')}
- function out(){var s=S[cur],b=s.b(V);q('.sct-in').innerHTML=s.p(V,b);q('.sct-fi').innerHTML=s.fi+'<small>'+s.fs+'</small>';q('.sct-li').innerHTML=s.l.map(function(l){return '<li><b>'+l[0]+'</b><span>'+l[1]+'</span></li>'}).join('')}
+ function out(){var s=S[cur],b=s.b(V);q('.sct-in').innerHTML=s.p(V,b);q('.sct-fi').innerHTML=s.fi+'<small>'+s.fs+'</small>';q('.sct-li').innerHTML=s.l.map(function(l){return '<div class="sct-r"><b>'+l[0]+'</b><span>'+l[1]+'</span></div>'}).join('')}
  function pick(i){cur=i;[].forEach.call(w.querySelectorAll('.sct-so button'),function(b){b.classList.toggle('on',+b.dataset.i===i)});fields();out()}
  [].forEach.call(w.querySelectorAll('.sct-so button'),function(b){b.addEventListener('click',function(){pick(+b.dataset.i);push()})});
  q('.sct-cta a').addEventListener('click',function(){var s=S[cur],a=this,h=a.href.replace(/[&#]simulation=[^&]*/,'');var d=s.f.map(function(f){return f[1]+' : '+(f[2]=='€'?E(V[f[0]]):V[f[0]]+' '+f[2])}).join(' | ');a.href=h+(h.indexOf('#')<0?'#':'&')+'simulation='+encodeURIComponent(('Outil financement de trésorerie | Situation : '+s.t+' | '+d+' | Besoin : '+E(s.b(V))+' | Financement adapté : '+s.fi).replace(/[  ]/g,' '))});
