@@ -40,40 +40,40 @@ var S=[
 {k:'retard',t:'Mes clients paient en retard',h:'Factures émises, pas encore payées',
  f:[['fa','Factures en attente de paiement','€',100000,5000,2000000,5000],['rj','Retard moyen après l’échéance','jours',15,0,90,5]],
  b:function(v){return v.fa},
- p:function(v,b){return 'Vous avez <em>'+E(b)+'</em> de factures émises qui attendent d’être payées'+(v.rj>0?', avec '+v.rj+' jours de retard en moyenne':'')+'. Ce sont ces factures qui financent votre besoin.'},
+ p:function(v,b){return 'Vous avez <em>'+E(b)+'</em> de factures émises qui attendent d’être payées'+(v.rj>0?', avec '+v.rj+' jours de retard en moyenne':'')+'. Ce sont ces factures qui pourraient financer votre besoin.'},
  fi:'Affacturage ou mobilisation de créances',fs:'Le factor ou la banque vous avance l’argent de vos factures.',
- l:[['Pourquoi','Le besoin vient de vos factures : elles servent elles-mêmes de garantie. Un découvert permanent coûterait plus cher.'],['À savoir','Affacturage : fonds en 24 à 48 heures, le factor prend le risque d’impayé. Mobilisation de créances : l’argent arrive dès la facture, mais vous gardez le risque.'],['À préparer','La liste de vos factures émises, client par client, avec leurs échéances.']]},
+ l:[['Pourquoi','Le besoin vient de vos factures : elles pourraient servir elles-mêmes de garantie. Un découvert permanent coûterait plus cher.'],['À savoir','Affacturage : fonds en 24 à 48 heures, le factor prend le risque d’impayé. Mobilisation de créances : l’argent arrive dès la facture, mais vous gardez le risque.'],['À préparer','La liste de vos factures émises, client par client, avec leurs échéances.']]},
 {k:'croissance',t:'Mon activité grandit',h:'Plus de ventes, plus de cash avancé',
  f:[['ca','Chiffre d’affaires mensuel','€',120000,10000,3000000,5000],['dc','Délai de paiement clients','jours',60,0,120,5],['cr','Croissance sur 12 mois','%',20,5,150,5]],
  b:function(v){return v.ca*v.dc/30*v.cr/100},
- p:function(v,b){return 'Vous avancez aujourd’hui '+E(v.ca*v.dc/30)+' à vos clients. Avec '+v.cr+' % de croissance, il vous faudra <em>'+E(b)+' de plus</em>, et ce besoin dure tant que vous grandissez.'},
+ p:function(v,b){return 'Vous avancez aujourd’hui '+E(v.ca*v.dc/30)+' à vos clients. Avec '+v.cr+' % de croissance, il vous faudrait <em>'+E(b)+' de plus</em>, et ce besoin dure tant que vous grandissez.'},
  fi:'Prêt à moyen terme',fs:'Avec une garantie Bpifrance si besoin.',
- l:[['Pourquoi','Le besoin en fonds de roulement (BFR) grandit avec votre activité : c’est un besoin permanent, il se finance à long terme.'],['À savoir','Un découvert utilisé en permanence coûte cher, et la banque peut le couper.'],['À préparer','Un plan de trésorerie mois par mois sur 12 mois, avec vos encaissements client par client.']]},
+ l:[['Pourquoi','Le besoin en fonds de roulement (BFR) grandit avec votre activité : c’est un besoin durable, qui se finance plutôt à long terme.'],['À savoir','Un découvert utilisé en permanence coûte cher, et la banque peut le couper.'],['À préparer','Un plan de trésorerie mois par mois sur 12 mois, avec vos encaissements client par client.']]},
 {k:'saison',t:'Mon activité est saisonnière',h:'Encaissements sur quelques mois',
  f:[['ch','Charges mensuelles','€',40000,5000,1000000,5000],['mc','Mois avec peu d’encaissements','mois',4,1,9,1]],
  b:function(v){return v.ch*v.mc},
- p:function(v,b){return 'Pendant '+v.mc+' mois, vous payez vos charges sans encaisser assez : il vous faut <em>'+E(b)+'</em> avant votre saison forte.'},
+ p:function(v,b){return 'Pendant '+v.mc+' mois, vous payez vos charges sans encaisser assez : il vous faudrait <em>'+E(b)+'</em> avant votre saison forte.'},
  fi:'Crédit de campagne',fs:'Pour une durée de 9 mois ou plus.',
- l:[['Pourquoi','Il est conçu pour une activité qui encaisse sur quelques mois et paie ses charges toute l’année.'],['À savoir','La banque demande des garanties (caution, nantissement, gage) et un plan précis des besoins mois par mois.'],['À préparer','Votre plan de trésorerie mois par mois, saison forte comprise.']]},
+ l:[['Pourquoi','Il serait adapté à une activité qui encaisse sur quelques mois et paie ses charges toute l’année.'],['À savoir','La banque demande des garanties (caution, nantissement, gage) et un plan précis des besoins mois par mois.'],['À préparer','Votre plan de trésorerie mois par mois, saison forte comprise.']]},
 {k:'coup',t:'Un coup dur ponctuel',h:'Client défaillant, chantier retardé',
  f:[['cd','Montant à couvrir','€',30000,5000,1000000,5000],['du','Durée avant retour à la normale','mois',3,1,12,1]],
  b:function(v){return v.cd},
- p:function(v,b){return 'Un besoin ponctuel de <em>'+E(b)+'</em> sur '+v.du+' mois : inutile de vous endetter sur plusieurs années.'},
+ p:function(v,b){return 'Un besoin ponctuel de <em>'+E(b)+'</em> sur '+v.du+' mois : il serait inutile de vous endetter sur plusieurs années.'},
  fi:'Facilité de caisse ou prêt d’honneur',fs:'Le prêt d’honneur est sans intérêts ni garantie.',
- l:[['Pourquoi','Le besoin est passager : il appelle une solution courte, ou un prêt d’honneur qui renforce vos fonds propres.'],['À savoir','La banque peut mettre fin à une facilité de caisse sans formalité. Les prêts d’honneur varient selon les régions.'],['À préparer','Le montant exact, sa cause et la date à laquelle votre trésorerie redevient positive.']]},
+ l:[['Pourquoi','Le besoin est passager : une solution courte suffirait, ou un prêt d’honneur qui renforce vos fonds propres.'],['À savoir','La banque peut mettre fin à une facilité de caisse sans formalité. Les prêts d’honneur varient selon les régions.'],['À préparer','Le montant exact, sa cause et la date à laquelle votre trésorerie redevient positive.']]},
 {k:'recur',t:'Un besoin court qui revient',h:'Quelques jours chaque mois',
  f:[['dm','Découvert moyen en fin de mois','€',15000,1000,500000,1000],['jd','Jours à découvert par mois','jours',8,1,30,1]],
  b:function(v){return v.dm},
  p:function(v,b){return 'Chaque mois, il vous manque environ <em>'+E(b)+'</em> pendant '+v.jd+' jours : un besoin d’ajustement, pas un trou permanent.'},
  fi:'Découvert autorisé',fs:'Convention souvent signée pour 1 an.',
- l:[['Pourquoi','C’est l’outil d’ajustement d’un besoin court qui revient chaque mois.'],['À savoir','Utilisé en permanence, son coût pénalise : un découvert quasi permanent signale un besoin à financer autrement.'],['À préparer','Vos derniers relevés : le nombre de jours à découvert et le montant moyen.']]}
+ l:[['Pourquoi','Ce serait l’outil d’ajustement d’un besoin court qui revient chaque mois.'],['À savoir','Utilisé en permanence, son coût pénalise : un découvert quasi permanent signale un besoin à financer autrement.'],['À préparer','Vos derniers relevés : le nombre de jours à découvert et le montant moyen.']]}
 ];
 function sim(){
  var w=document.createElement('div');w.className='sct';w.id='outil-financement';
- w.innerHTML='<div class="sc-no">Outil N°2 : Choix du financement</div><a class="sc-all" href="/blog#nos-simulateurs">Tous nos outils</a><div class="sct-ti">Quel financement pour votre besoin de trésorerie, et quoi préparer</div><div class="sct-sub">Choisissez votre situation et chiffrez votre besoin : l’outil vous montre le bon financement, et ce qu’il faut préparer.</div>'+
+ w.innerHTML='<div class="sc-no">Outil N°2 : Choix du financement</div><a class="sc-all" href="/blog#nos-simulateurs">Tous nos outils</a><div class="sct-ti">Quel financement pour votre besoin de trésorerie, et quoi préparer</div><div class="sct-sub">Choisissez votre situation et chiffrez votre besoin : l’outil vous propose une première piste de financement, et ce qu’il faudrait préparer.</div>'+
  '<div class="sct-st"><b>1</b> Votre situation</div><div class="sct-so">'+S.map(function(s,i){return '<button type="button" data-i="'+i+'"><b>'+s.t+'</b><span>'+s.h+'</span></button>'}).join('')+'</div>'+
  '<div class="sct-st"><b>2</b> Votre besoin, en chiffres</div><div class="sct-gr"></div>'+
- '<div class="sct-in"></div><div class="sct-rs"><div><div class="sct-k">Le financement adapté</div><div class="sct-fi"></div></div><div class="sct-li"></div></div>'+
+ '<div class="sct-in"></div><div class="sct-rs"><div><div class="sct-k">Premier avis : la piste à étudier</div><div class="sct-fi"></div></div><div class="sct-li"></div></div>'+
  '<div class="sct-cta"><div class="sct-ct"><b>Trouver ce financement</b>Nous le cherchons parmi nos 40 banques partenaires, rémunérés au succès.</div><a class="sc_btn-group" href="'+TF+'" target="_blank" data-sc-cta="outil_financement"><div class="sc_btn-mark"></div><div class="sc_btn-mark"></div><div class="sc_btn-mark"></div><div class="sc_btn"><div class="sc_btn-label">Prendre RDV</div></div></a></div>'+
  '<div class="sct-nt">Ordres de grandeur pour orienter votre choix : le montant et les conditions dépendent de votre dossier et de votre banque.</div>';
  var q=function(s){return w.querySelector(s)},cur=1,V={},used=0;
@@ -87,7 +87,7 @@ function sim(){
  function out(){var s=S[cur],b=s.b(V);q('.sct-in').innerHTML=s.p(V,b);q('.sct-fi').innerHTML=s.fi+'<small>'+s.fs+'</small>';q('.sct-li').innerHTML=s.l.map(function(l){return '<div class="sct-r"><b>'+l[0]+'</b><span>'+l[1]+'</span></div>'}).join('')}
  function pick(i){cur=i;[].forEach.call(w.querySelectorAll('.sct-so button'),function(b){b.classList.toggle('on',+b.dataset.i===i)});fields();out()}
  [].forEach.call(w.querySelectorAll('.sct-so button'),function(b){b.addEventListener('click',function(){pick(+b.dataset.i);push()})});
- q('.sct-cta a').addEventListener('click',function(){var s=S[cur],a=this,h=a.href.replace(/[&#]simulation=[^&]*/,'');var d=s.f.map(function(f){return f[1]+' : '+(f[2]=='€'?E(V[f[0]]):V[f[0]]+' '+f[2])}).join(' | ');a.href=h+(h.indexOf('#')<0?'#':'&')+'simulation='+encodeURIComponent(('Outil financement de trésorerie | Situation : '+s.t+' | '+d+' | Besoin : '+E(s.b(V))+' | Financement adapté : '+s.fi).replace(/[  ]/g,' '))});
+ q('.sct-cta a').addEventListener('click',function(){var s=S[cur],a=this,h=a.href.replace(/[&#]simulation=[^&]*/,'');var d=s.f.map(function(f){return f[1]+' : '+(f[2]=='€'?E(V[f[0]]):V[f[0]]+' '+f[2])}).join(' | ');a.href=h+(h.indexOf('#')<0?'#':'&')+'simulation='+encodeURIComponent(('Outil financement de trésorerie | Situation : '+s.t+' | '+d+' | Besoin : '+E(s.b(V))+' | Premier avis : '+s.fi).replace(/[  ]/g,' '))});
  w.pre=function(){pick(1)};return w}
 try{
  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
