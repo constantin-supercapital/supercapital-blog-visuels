@@ -4,7 +4,7 @@
    Remplace l'image repère SC-article-TRESO-1-…png. Textes et chiffres remplis dès l'insertion (pas de saut de mise en page).
    Le bouton transmet la situation et les chiffres au Typeform (champ caché simulation). */
 (function(){
-(function(){if(document.getElementById('sc-no-css'))return;var s=document.createElement('style');s.id='sc-no-css';s.textContent=".sc-no{display:inline-flex;align-items:center;border:1.5px solid #fe2e12;padding:.4rem .7rem;color:#fe2e12;font-weight:700!important;font-size:.8rem;letter-spacing:.08em!important;text-transform:uppercase;line-height:1.2;margin:0 0 .85rem;max-width:100%}@media(max-width:600px){.sc-no{font-size:.7rem;padding:.35rem .55rem}}";document.head.appendChild(s)})();
+(function(){if(document.getElementById('sc-no-css'))return;var s=document.createElement('style');s.id='sc-no-css';s.textContent=".sc-all{float:right;margin-top:.5rem;font-size:.75rem;font-weight:500;color:#171b158c!important;text-decoration:underline!important;text-decoration-color:#171b1533!important;text-underline-offset:3px}.sc-all:hover{color:#171b15!important}.sc-no{display:inline-flex;align-items:center;border:1.5px solid #fe2e12;padding:.4rem .7rem;color:#fe2e12;font-weight:700!important;font-size:.8rem;letter-spacing:.08em!important;text-transform:uppercase;line-height:1.2;margin:0 0 .85rem;max-width:100%}@media(max-width:600px){.sc-no{font-size:.7rem;padding:.35rem .55rem}}";document.head.appendChild(s)})();
 
 var css=".sct{color:#171b15;margin:2.5rem 0;padding:1.75rem;scroll-margin-top:6rem;background-image:linear-gradient(90deg,#171b1533 50%,#0000 0),linear-gradient(90deg,#171b1533 50%,#0000 0),linear-gradient(#171b1533 50%,#0000 0),linear-gradient(#171b1533 50%,#0000 0);background-size:10px 1px,10px 1px,1px 10px,1px 10px;background-position:0 0,0 100%,0 0,100% 0;background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;overflow-x:clip}"+
 ".sct *{box-sizing:border-box}.sct div,.sct span,.sct b{font-family:inherit;letter-spacing:normal}.sct{font-size:1rem;line-height:1.4}"+
@@ -70,7 +70,7 @@ var S=[
 ];
 function sim(){
  var w=document.createElement('div');w.className='sct';w.id='outil-financement';
- w.innerHTML='<div class="sc-no">Outil N°2 : Choix du financement</div><div class="sct-ti">Quel financement pour votre besoin de trésorerie, et quoi préparer</div><div class="sct-sub">Choisissez votre situation et chiffrez votre besoin : l’outil vous montre le bon financement, et ce qu’il faut préparer.</div>'+
+ w.innerHTML='<div class="sc-no">Outil N°2 : Choix du financement</div><a class="sc-all" href="/blog#nos-simulateurs">Tous nos outils</a><div class="sct-ti">Quel financement pour votre besoin de trésorerie, et quoi préparer</div><div class="sct-sub">Choisissez votre situation et chiffrez votre besoin : l’outil vous montre le bon financement, et ce qu’il faut préparer.</div>'+
  '<div class="sct-st"><b>1</b> Votre situation</div><div class="sct-so">'+S.map(function(s,i){return '<button type="button" data-i="'+i+'"><b>'+s.t+'</b><span>'+s.h+'</span></button>'}).join('')+'</div>'+
  '<div class="sct-st"><b>2</b> Votre besoin, en chiffres</div><div class="sct-gr"></div>'+
  '<div class="sct-in"></div><div class="sct-rs"><div><div class="sct-k">Le financement adapté</div><div class="sct-fi"></div></div><div class="sct-li"></div></div>'+
