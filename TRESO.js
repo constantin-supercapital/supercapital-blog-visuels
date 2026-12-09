@@ -1,10 +1,10 @@
-/* v1.2 : repère « Outil N°2 » (cadre, infobulle au survol). */
+/* v1.3 : étiquette « Outil N°2 : Choix du financement » au-dessus du titre. */
 /* Super Capital - outil interactif de l'article « Financement de trésorerie PME » (financement-tresorerie-pme).
    v1 (8 déc. 2026) ; v1.1 : balises div (les styles du texte riche ne s’appliquent plus) : le lecteur choisit sa situation, chiffre son besoin et voit le financement adapté.
    Remplace l'image repère SC-article-TRESO-1-…png. Textes et chiffres remplis dès l'insertion (pas de saut de mise en page).
    Le bouton transmet la situation et les chiffres au Typeform (champ caché simulation). */
 (function(){
-(function(){if(document.getElementById('sc-no-css'))return;var s=document.createElement('style');s.id='sc-no-css';s.textContent=".sc-no{position:relative;flex:none;align-self:flex-start;display:flex;align-items:center;gap:.35em;border:1.5px solid #fe2e12;padding:.4rem .7rem;color:#fe2e12;line-height:1;white-space:nowrap;cursor:help;outline:0;margin-left:auto}.sc-no em,.sc-no span{font-style:normal;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#fe2e12}.sc-no-tp{position:absolute;top:calc(100% + .45rem);right:0;background:#171b15;color:#e9f6f6;font-size:.7rem;font-weight:500;line-height:1.4;padding:.45rem .6rem;white-space:nowrap;z-index:5;opacity:0;pointer-events:none;transition:opacity .2s;text-transform:none;letter-spacing:0}.sc-no-tp b{font-weight:700;color:#e9f6f6}.sc-no:hover .sc-no-tp,.sc-no:focus .sc-no-tp{opacity:1}.sc-nohd{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}@media(max-width:600px){.sc-no{padding:.32rem .55rem}.sc-no em,.sc-no span{font-size:.72rem}}";document.head.appendChild(s)})();
+(function(){if(document.getElementById('sc-no-css'))return;var s=document.createElement('style');s.id='sc-no-css';s.textContent=".sc-no{display:inline-flex;align-items:center;border:1.5px solid #fe2e12;padding:.4rem .7rem;color:#fe2e12;font-weight:700!important;font-size:.8rem;letter-spacing:.08em!important;text-transform:uppercase;line-height:1.2;margin:0 0 .85rem;max-width:100%}@media(max-width:600px){.sc-no{font-size:.7rem;padding:.35rem .55rem}}";document.head.appendChild(s)})();
 
 var css=".sct{color:#171b15;margin:2.5rem 0;padding:1.75rem;scroll-margin-top:6rem;background-image:linear-gradient(90deg,#171b1533 50%,#0000 0),linear-gradient(90deg,#171b1533 50%,#0000 0),linear-gradient(#171b1533 50%,#0000 0),linear-gradient(#171b1533 50%,#0000 0);background-size:10px 1px,10px 1px,1px 10px,1px 10px;background-position:0 0,0 100%,0 0,100% 0;background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;overflow-x:clip}"+
 ".sct *{box-sizing:border-box}.sct div,.sct span,.sct b{font-family:inherit;letter-spacing:normal}.sct{font-size:1rem;line-height:1.4}"+
@@ -70,7 +70,7 @@ var S=[
 ];
 function sim(){
  var w=document.createElement('div');w.className='sct';w.id='outil-financement';
- w.innerHTML='<div class="sc-nohd"><div class="sct-ti">Quel financement pour votre manque de cash ?</div><div class="sc-no" tabindex="0" role="note" aria-label="Outil n°2 du blog Super Capital : Quel financement pour votre manque de cash"><em>Outil</em><span>N°2</span><div class="sc-no-tp">Outil n°2 du blog Super Capital<br><b>Quel financement pour votre manque de cash</b></div></div></div><div class="sct-sub">Choisissez votre situation et chiffrez votre besoin : l’outil vous montre le bon financement, et ce qu’il faut préparer.</div>'+
+ w.innerHTML='<div class="sc-no">Outil N°2 : Choix du financement</div><div class="sct-ti">Quel financement pour votre besoin de trésorerie, et quoi préparer</div><div class="sct-sub">Choisissez votre situation et chiffrez votre besoin : l’outil vous montre le bon financement, et ce qu’il faut préparer.</div>'+
  '<div class="sct-st"><b>1</b> Votre situation</div><div class="sct-so">'+S.map(function(s,i){return '<button type="button" data-i="'+i+'"><b>'+s.t+'</b><span>'+s.h+'</span></button>'}).join('')+'</div>'+
  '<div class="sct-st"><b>2</b> Votre besoin, en chiffres</div><div class="sct-gr"></div>'+
  '<div class="sct-in"></div><div class="sct-rs"><div><div class="sct-k">Le financement adapté</div><div class="sct-fi"></div></div><div class="sct-li"></div></div>'+
