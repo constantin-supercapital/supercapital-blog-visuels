@@ -1,4 +1,4 @@
-/* v2.2 (10 déc. 2026) : 2e ligne « L’argent existe, mais pas encore sur mon compte ». v2.1 : parcours simplifié en 4 étapes (situation, solution, chiffres, résultat). v2.0 : situations en 3 lignes (Tenir au quotidien, Encaisser plus tôt, Investir pour grandir), frise des durées besoin / financement, piège à éviter, liste à cocher. */
+/* v2.3 (10 déc. 2026) : lignes « Il me manque du cash », « J’attends une rentrée d’argent », « Je veux investir » ; lease-back dans la 1re ligne. v2.1 : parcours simplifié en 4 étapes (situation, solution, chiffres, résultat). v2.0 : situations en 3 lignes (Tenir au quotidien, Encaisser plus tôt, Investir pour grandir), frise des durées besoin / financement, piège à éviter, liste à cocher. */
 /* v1.3 : étiquette « Outil N°2 : Choix du financement » au-dessus du titre. */
 /* Super Capital - outil interactif de l'article « Financement de trésorerie PME » (financement-tresorerie-pme).
    v1 (8 déc. 2026) ; v1.1 : balises div (les styles du texte riche ne s’appliquent plus) : le lecteur choisit sa situation, chiffre son besoin et voit le financement adapté.
@@ -37,7 +37,7 @@ var css=".sct{color:#171b15;margin:2.5rem 0;padding:1.75rem;scroll-margin-top:6r
 var TF='https://b7owhpx8pxm.typeform.com/to/v5jJTXiR';
 function E(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' €'}
 /* Situations : champs [clé, libellé, unité, défaut, min, max, pas], calcul du besoin, phrase, financement, lignes */
-var G=[['ct','Ma trésorerie est tendue','Il faut tenir quelques semaines ou quelques mois','Besoin court'],['enc','L’argent existe, mais pas encore sur mon compte','Factures, crédit d’impôt, levée, bien déjà payé','Jusqu’à l’encaissement'],['inv','Je prépare un investissement','Croissance, équipement, locaux, rachat','Besoin long']];
+var G=[['ct','Il me manque du cash','Pour passer un cap de quelques semaines ou quelques mois','Besoin court'],['enc','J’attends une rentrée d’argent','Une facture, un crédit d’impôt, une levée ou une cession','Jusqu’à l’encaissement'],['inv','Je veux investir','Croissance, équipement, locaux, rachat','Besoin long']];
 var S=[
 {k:'creux',g:'ct',t:'Passer un creux de trésorerie',h:'Quelques jours ou semaines difficiles',
  f:[['dm','Découvert moyen en fin de mois','€',15000,1000,500000,1000],['jd','Jours à découvert par mois','jours',8,1,30,1]],
@@ -75,10 +75,10 @@ var S=[
  p:function(v,b){return 'Plutôt que de sortir <em>'+E(b)+'</em> d’un coup, vous paieriez des loyers sur environ '+v.an+' ans, et votre trésorerie resterait disponible pour l’activité.'},
  fi:'Crédit-bail (leasing), avec option d’achat',fs:'Ne payez pas comptant ce que la banque peut financer : vous loueriez l’équipement sur sa durée d’utilisation, et pourriez le racheter en fin de contrat.',du:'Durée du contrat',n:function(v){return v.an*12},nl:function(v){return v.an+' ans d’utilisation'},d:function(v){return v.an*12},x:'Payer comptant et vider la trésorerie dont l’activité a besoin au quotidien.',
  l:[['Pourquoi','Un équipement qui sert plusieurs années se financerait sur sa durée d’utilisation, pas avec votre trésorerie.'],['À savoir','Le bien reste la propriété du crédit-bailleur pendant le contrat : c’est sa garantie.'],['À préparer','Le devis du fournisseur et ce que l’équipement rapporterait chaque année.']]},
-{k:'leaseback',g:'enc',t:'Libérer du cash sur un bien détenu',h:'Un bien déjà payé',
+{k:'leaseback',g:'ct',t:'Libérer du cash sur un bien détenu',h:'Un bien déjà payé',
  f:[['va','Valeur de l’actif','€',300000,10000,5000000,10000]],
  b:function(v){return v.va},
- p:function(v,b){return 'Votre actif vaudrait environ <em>'+E(b)+'</em> : en le cédant à un crédit-bailleur puis en le louant, vous pourriez récupérer une partie de cette valeur en cash, tout en continuant à l’utiliser.'},
+ p:function(v,b){return 'Votre bien vaudrait environ <em>'+E(b)+'</em> : en le cédant à un crédit-bailleur puis en le louant, vous pourriez récupérer une partie de cette valeur en cash, tout en continuant à l’utiliser.'},
  fi:'Lease-back',fs:'Vous vendriez le bien à un crédit-bailleur et le loueriez aussitôt : le cash immobilisé reviendrait dans l’activité.',du:'Durée du crédit-bail',n:function(){return 120},nl:function(){return 'Cash immobilisé durablement'},d:function(){return 120},x:'Ne comparer que le cash obtenu : regardez aussi le total des loyers sur la durée du contrat.',
  l:[['Pourquoi','Du cash serait immobilisé dans un bien que vous possédez déjà : il pourrait financer votre activité.'],['À savoir','Vous continueriez à utiliser le bien, avec la possibilité de le racheter en fin de contrat.'],['À préparer','Une estimation récente de la valeur du bien et de son état.']]},
 {k:'immo',g:'inv',t:'Financer de l’immobilier',h:'Locaux, entrepôt, bureaux',
