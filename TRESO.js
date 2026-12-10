@@ -1,4 +1,4 @@
-/* v2.1 (10 déc. 2026) : parcours simplifié en 4 étapes (situation, solution, chiffres, résultat). v2.0 : situations en 3 lignes (Tenir au quotidien, Encaisser plus tôt, Investir pour grandir), frise des durées besoin / financement, piège à éviter, liste à cocher. */
+/* v2.2 (10 déc. 2026) : 2e ligne « L’argent existe, mais pas encore sur mon compte ». v2.1 : parcours simplifié en 4 étapes (situation, solution, chiffres, résultat). v2.0 : situations en 3 lignes (Tenir au quotidien, Encaisser plus tôt, Investir pour grandir), frise des durées besoin / financement, piège à éviter, liste à cocher. */
 /* v1.3 : étiquette « Outil N°2 : Choix du financement » au-dessus du titre. */
 /* Super Capital - outil interactif de l'article « Financement de trésorerie PME » (financement-tresorerie-pme).
    v1 (8 déc. 2026) ; v1.1 : balises div (les styles du texte riche ne s’appliquent plus) : le lecteur choisit sa situation, chiffre son besoin et voit le financement adapté.
@@ -37,7 +37,7 @@ var css=".sct{color:#171b15;margin:2.5rem 0;padding:1.75rem;scroll-margin-top:6r
 var TF='https://b7owhpx8pxm.typeform.com/to/v5jJTXiR';
 function E(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' €'}
 /* Situations : champs [clé, libellé, unité, défaut, min, max, pas], calcul du besoin, phrase, financement, lignes */
-var G=[['ct','Ma trésorerie est tendue','Le cash manque pour quelques semaines ou quelques mois','Besoin court'],['enc','De l’argent est bloqué ou en attente','Factures, crédit d’impôt, levée, bien déjà payé','Jusqu’à l’encaissement'],['inv','Je prépare un investissement','Croissance, équipement, locaux, rachat','Besoin long']];
+var G=[['ct','Ma trésorerie est tendue','Il faut tenir quelques semaines ou quelques mois','Besoin court'],['enc','L’argent existe, mais pas encore sur mon compte','Factures, crédit d’impôt, levée, bien déjà payé','Jusqu’à l’encaissement'],['inv','Je prépare un investissement','Croissance, équipement, locaux, rachat','Besoin long']];
 var S=[
 {k:'creux',g:'ct',t:'Passer un creux de trésorerie',h:'Quelques jours ou semaines difficiles',
  f:[['dm','Découvert moyen en fin de mois','€',15000,1000,500000,1000],['jd','Jours à découvert par mois','jours',8,1,30,1]],
