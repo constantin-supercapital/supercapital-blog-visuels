@@ -1,4 +1,4 @@
-/* v2.3 (10 déc. 2026) : lignes « Il me manque du cash », « J’attends une rentrée d’argent », « Je veux investir » ; lease-back dans la 1re ligne. v2.1 : parcours simplifié en 4 étapes (situation, solution, chiffres, résultat). v2.0 : situations en 3 lignes (Tenir au quotidien, Encaisser plus tôt, Investir pour grandir), frise des durées besoin / financement, piège à éviter, liste à cocher. */
+/* v2.4 (10 déc. 2026) : lignes « Un besoin de trésorerie passager », « Un encaissement qui tarde à arriver », « Un projet d’investissement » ; lease-back dans la 1re ligne. v2.1 : parcours simplifié en 4 étapes (situation, solution, chiffres, résultat). v2.0 : situations en 3 lignes (Tenir au quotidien, Encaisser plus tôt, Investir pour grandir), frise des durées besoin / financement, piège à éviter, liste à cocher. */
 /* v1.3 : étiquette « Outil N°2 : Choix du financement » au-dessus du titre. */
 /* Super Capital - outil interactif de l'article « Financement de trésorerie PME » (financement-tresorerie-pme).
    v1 (8 déc. 2026) ; v1.1 : balises div (les styles du texte riche ne s’appliquent plus) : le lecteur choisit sa situation, chiffre son besoin et voit le financement adapté.
@@ -37,7 +37,7 @@ var css=".sct{color:#171b15;margin:2.5rem 0;padding:1.75rem;scroll-margin-top:6r
 var TF='https://b7owhpx8pxm.typeform.com/to/v5jJTXiR';
 function E(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' €'}
 /* Situations : champs [clé, libellé, unité, défaut, min, max, pas], calcul du besoin, phrase, financement, lignes */
-var G=[['ct','Il me manque du cash','Pour passer un cap de quelques semaines ou quelques mois','Besoin court'],['enc','J’attends une rentrée d’argent','Une facture, un crédit d’impôt, une levée ou une cession','Jusqu’à l’encaissement'],['inv','Je veux investir','Croissance, équipement, locaux, rachat','Besoin long']];
+var G=[['ct','Un besoin de trésorerie passager','Creux, saison, coup dur, bien à valoriser','Besoin court'],['enc','Un encaissement qui tarde à arriver','Factures, crédit d’impôt, levée ou cession','Jusqu’à l’encaissement'],['inv','Un projet d’investissement','Croissance, équipement, locaux, rachat','Besoin long']];
 var S=[
 {k:'creux',g:'ct',t:'Passer un creux de trésorerie',h:'Quelques jours ou semaines difficiles',
  f:[['dm','Découvert moyen en fin de mois','€',15000,1000,500000,1000],['jd','Jours à découvert par mois','jours',8,1,30,1]],
