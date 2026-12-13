@@ -34,7 +34,7 @@ var css=".sct{color:#171b15;margin:2.5rem 0;padding:1.75rem;scroll-margin-top:6r
 ".sct-cta{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:1.5rem;padding:1.25rem 1.75rem;border:1px solid #fe2e12}.sct-ct{margin:0;font-size:.85rem;line-height:1.45}.sct-ct b{display:block;font-size:1rem;text-transform:uppercase;margin-bottom:.3rem}.sct-ct b:before{content:'/';color:#fe2e12}.sct-cta .sc_btn-group{flex:none}"+
 ".sct-rs{min-height:11rem}.sct-au{margin-top:1rem;padding-top:1rem;background-image:linear-gradient(90deg,#171b1533 50%,#0000 0);background-size:10px 1px;background-repeat:repeat-x}"+
 ".sct-ap{display:grid;grid-template-columns:2.2rem 11rem minmax(0,1fr);gap:.75rem;padding:.45rem 0;font-size:.85rem;line-height:1.4}.sct-ap i{font-style:normal;color:#fe2e12;font-weight:700;font-size:.8rem}.sct-ap b{font-weight:700}"+
-".sct-lk{display:inline-block;margin-top:.4rem;color:inherit!important;text-decoration:underline;text-underline-offset:3px}"+
+".sct-ct b.sct-su{display:inline;font-size:inherit;text-transform:none;margin:0}.sct-ct b.sct-su:before{content:none}.sct-lk{display:inline-block;margin-top:.4rem;color:inherit!important;text-decoration:underline;text-underline-offset:3px}"+
 ".sct-nt{font-size:.7rem;opacity:.6;margin:.9rem 0 0;line-height:1.4}"+
 "@media(max-width:767px){.sct{padding:1.1rem}.sct-ti{font-size:1.2rem}.sct-so{grid-template-columns:1fr 1fr}.sct-so button:last-child{grid-column:1/-1}.sct-so button{min-height:0}.sct-so button span{display:none}.sct-in{min-height:5.6em}.sct-sub{margin-bottom:1rem}.sct-gr{grid-template-columns:1fr 1fr;min-height:7.4rem}.sct-rs{grid-template-columns:1fr;gap:.75rem;min-height:24rem}.sct-r{grid-template-columns:5.5rem minmax(0,1fr)}.sct-cta{flex-direction:column;align-items:stretch;gap:.9rem;padding:1.1rem}.sct-cta .sc_btn-group{align-self:flex-start}.sct-rs{min-height:0}.sct-ap{grid-template-columns:2rem minmax(0,1fr)}.sct-ap span{grid-column:2}}";
 var TF='https://b7owhpx8pxm.typeform.com/to/v5jJTXiR';
@@ -45,37 +45,37 @@ var S=[
  f:[['fa','Factures en attente de paiement','€',100000,5000,2000000,5000],['rj','Retard moyen après l’échéance','jours',15,0,90,5]],
  b:function(v){return v.fa},
  p:function(v,b){return 'Vous avez <em>'+E(b)+'</em> de factures émises qui attendent d’être payées'+(v.rj>0?', avec '+v.rj+' jours de retard en moyenne':'')+'. Ce sont ces factures qui pourraient financer votre besoin.'},
- a:[['Ligne court terme', 'Une réserve mobilisable à tout moment, pour tenir pendant que vos clients paient : vous ne payez que ce que vous utilisez.'], ['Préfinancement du CIR', 'Si vous faites de la R&D : vous encaisseriez maintenant le crédit d’impôt recherche que l’État vous versera l’an prochain.']],
+ a:[['Ligne court terme','Une réserve mobilisable à tout moment, pour tenir pendant que vos clients paient : vous ne payez que ce que vous utilisez.'],['Prêt de trésorerie garanti par Bpifrance','Si les retards durent : le besoin devient durable et se finance mieux sur plusieurs années, avec une garantie qui rassure la banque.']],
  fi:'Affacturage ou mobilisation de créances',fs:'Le factor ou la banque vous avance l’argent de vos factures.',
  l:[['Pourquoi','Le besoin vient de vos factures : elles pourraient servir elles-mêmes de garantie. Un découvert permanent coûterait plus cher.'],['À savoir','Affacturage : fonds en 24 à 48 heures, le factor prend le risque d’impayé. Mobilisation de créances : l’argent arrive dès la facture, mais vous gardez le risque.'],['À préparer','La liste de vos factures émises, client par client, avec leurs échéances.']]},
 {k:'croissance',t:'Mon activité grandit',h:'Plus de ventes, plus de cash avancé',
  f:[['ca','Chiffre d’affaires mensuel','€',120000,10000,3000000,5000],['dc','Délai de paiement clients','jours',60,0,120,5],['cr','Croissance sur 12 mois','%',20,5,150,5]],
  b:function(v){return v.ca*v.dc/30*v.cr/100},
  p:function(v,b){return 'Vous avancez aujourd’hui '+E(v.ca*v.dc/30)+' à vos clients. Avec '+v.cr+' % de croissance, il vous faudrait <em>'+E(b)+' de plus</em>, et ce besoin dure tant que vous grandissez.'},
- a:[['Affacturage', 'Pour la part du besoin qui vient de vos factures clients : elles seraient payées sous 24 à 48 heures.'], ['Dette privée', 'Si le besoin dépasse ce que la banque prêterait : des fonds prêtent là où elle s’arrête, plus cher mais plus souple.']],
- fi:'Prêt à moyen terme',fs:'Avec une garantie Bpifrance si besoin.',
+ a:[['Affacturage','Son montant suit votre chiffre d’affaires : le financement grandirait avec vos ventes, sans nouveau dossier.'],['Quasi-fonds propres','Si le besoin dépasse ce que la banque prêterait : obligations convertibles ou dette mezzanine renforceraient vos fonds propres, et donc ce que la banque accepte de prêter.']],
+ fi:'Prêt à moyen ou long terme',fs:'Avec une garantie Bpifrance si besoin.',
  l:[['Pourquoi','Le besoin en fonds de roulement (BFR) grandit avec votre activité : c’est un besoin durable, qui se finance plutôt à long terme.'],['À savoir','Un découvert utilisé en permanence coûte cher, et la banque peut le couper.'],['À préparer','Un plan de trésorerie mois par mois sur 12 mois, avec vos encaissements client par client.']]},
 {k:'saison',t:'Mon activité est saisonnière',h:'Encaissements sur quelques mois',
  f:[['ch','Charges mensuelles','€',40000,5000,1000000,5000],['mc','Mois avec peu d’encaissements','mois',4,1,9,1]],
  b:function(v){return v.ch*v.mc},
  p:function(v,b){return 'Pendant '+v.mc+' mois, vous payez vos charges sans encaisser assez : il vous faudrait <em>'+E(b)+'</em> avant votre saison forte.'},
- a:[['Financement de stock', 'Si vous constituez du stock avant la saison : un prêt garanti par la valeur de ce stock.'], ['Ligne court terme', 'Pour les écarts entre vos prévisions et la réalité : vous ne payez que ce que vous utilisez.']],
+ a:[['Financement de stock','Si vous constituez du stock avant la saison : un prêt garanti par la valeur de ce stock.'],['Ligne court terme','Pour les écarts entre vos prévisions et la réalité : vous ne payez que ce que vous utilisez.']],
  fi:'Crédit de campagne',fs:'Pour une durée de 9 mois ou plus.',
  l:[['Pourquoi','Il serait adapté à une activité qui encaisse sur quelques mois et paie ses charges toute l’année.'],['À savoir','La banque demande des garanties (caution, nantissement, gage) et un plan précis des besoins mois par mois.'],['À préparer','Votre plan de trésorerie mois par mois, saison forte comprise.']]},
 {k:'coup',t:'Un coup dur ponctuel',h:'Client défaillant, chantier retardé',
  f:[['cd','Montant à couvrir','€',30000,5000,1000000,5000],['du','Durée avant retour à la normale','mois',3,1,12,1]],
  b:function(v){return v.cd},
  p:function(v,b){return 'Un besoin ponctuel de <em>'+E(b)+'</em> sur '+v.du+' mois : il serait inutile de vous endetter sur plusieurs années.'},
- a:[['Renégociation d’échéancier', 'Étaler les remboursements de vos prêts en cours auprès de votre banque, le temps de passer le cap.'], ['Billet de trésorerie', 'Un financement court terme pour absorber un décalage ponctuel, sans vous endetter sur plusieurs années.']],
- fi:'Facilité de caisse ou prêt d’honneur',fs:'Le prêt d’honneur est sans intérêts ni garantie.',
- l:[['Pourquoi','Le besoin est passager : une solution courte suffirait, ou un prêt d’honneur qui renforce vos fonds propres.'],['À savoir','La banque peut mettre fin à une facilité de caisse sans formalité. Les prêts d’honneur varient selon les régions.'],['À préparer','Le montant exact, sa cause et la date à laquelle votre trésorerie redevient positive.']]},
+ a:[['Délais de paiement fiscaux et sociaux','La CCSF peut étaler vos dettes d’impôts et de cotisations sociales, de façon confidentielle : autant de trésorerie gardée.'],['Report d’échéances','Décaler quelques mensualités de vos prêts en cours auprès de votre banque, le temps de passer le cap.']],
+ fi:'Crédit de trésorerie à court terme',fs:'Sur quelques mois, le temps du retour à la normale.',
+ l:[['Pourquoi','Le besoin est passager : un crédit court suffirait, sans vous endetter sur plusieurs années.'],['À savoir','La banque l’accorde plus facilement si vous expliquez la cause du coup dur et montrez quand votre trésorerie redevient positive.'],['À préparer','Le montant exact, sa cause et la date à laquelle votre trésorerie redevient positive.']]},
 {k:'recur',t:'Un besoin court qui revient',h:'Quelques jours chaque mois',
  f:[['dm','Découvert moyen en fin de mois','€',15000,1000,500000,1000],['jd','Jours à découvert par mois','jours',8,1,30,1]],
  b:function(v){return v.dm},
  p:function(v,b){return 'Chaque mois, il vous manque environ <em>'+E(b)+'</em> pendant '+v.jd+' jours : un besoin d’ajustement, pas un trou permanent.'},
- a:[['Ligne court terme', 'Une réserve plus large que le découvert, mobilisable à tout moment : vous ne payez que ce que vous utilisez.'], ['Affacturage', 'Si vos fins de mois tendues viennent de factures pas encore payées : elles seraient payées sous 24 à 48 heures.']],
- fi:'Découvert autorisé',fs:'Convention souvent signée pour 1 an.',
- l:[['Pourquoi','Ce serait l’outil d’ajustement d’un besoin court qui revient chaque mois.'],['À savoir','Utilisé en permanence, son coût pénalise : un découvert quasi permanent signale un besoin à financer autrement.'],['À préparer','Vos derniers relevés : le nombre de jours à découvert et le montant moyen.']]}
+ a:[['Affacturage','Si vos fins de mois tendues viennent de factures pas encore payées : elles seraient payées sous 24 à 48 heures.'],['Prêt à moyen terme','Si le découvert devient permanent : le consolider en prêt coûterait moins cher et sécuriserait votre trésorerie.']],
+ fi:'Facilité de caisse',fs:'Pour quelques jours en fin de mois.',
+ l:[['Pourquoi','C’est l’outil prévu pour un besoin de quelques jours qui revient chaque mois.'],['À savoir','La banque peut y mettre fin sans formalité. Utilisée en permanence, elle signalerait un besoin à financer autrement.'],['À préparer','Vos derniers relevés : le nombre de jours à découvert et le montant moyen.']]}
 ];
 function sim(){
  var w=document.createElement('div');w.className='sct';w.id='outil-financement';
@@ -83,7 +83,7 @@ function sim(){
  '<div class="sct-st"><b>1</b> Votre situation</div><div class="sct-so">'+S.map(function(s,i){return '<button type="button" data-i="'+i+'"><b>'+s.t+'</b><span>'+s.h+'</span></button>'}).join('')+'</div>'+
  '<div class="sct-st"><b>2</b> Votre besoin, en chiffres</div><div class="sct-gr"></div>'+
  '<div class="sct-in"></div><div class="sct-rs"><div><div class="sct-k">Premier avis : la piste n°1</div><div class="sct-fi"></div></div><div class="sct-li"></div></div><div class="sct-au"><div class="sct-k">Autres pistes, à combiner si besoin</div><div class="sct-al"></div></div>'+
- '<div class="sct-cta"><div class="sct-ct"><b>Allez plus loin que ce premier avis</b>En rendez-vous, nous partons de vos comptes pour choisir le bon montage, puis nous montons le dossier et le défendons auprès de nos 40 banques partenaires, jusqu’au décaissement. 98 % des dossiers que nous instruisons aboutissent, avec une rémunération principalement au succès. <a class="sct-lk" href="/expertises/financement-pme">Tous les leviers que nous mobilisons</a></div><a class="sc_btn-group" href="'+TF+'" target="_blank" data-sc-cta="outil_financement"><div class="sc_btn-mark"></div><div class="sc_btn-mark"></div><div class="sc_btn-mark"></div><div class="sc_btn"><div class="sc_btn-label">Prendre RDV</div></div></a></div>'+
+ '<div class="sct-cta"><div class="sct-ct"><b>Allez plus loin que ce premier avis</b>En rendez-vous, nous partons de vos comptes pour choisir le bon montage, puis nous montons le dossier et le défendons auprès de nos 40 banques partenaires, jusqu’au décaissement. <b class="sct-su">Rémunération principalement au succès.</b> <a class="sct-lk" href="/expertises/financement-pme">Tous les leviers que nous mobilisons</a></div><a class="sc_btn-group" href="'+TF+'" target="_blank" data-sc-cta="outil_financement"><div class="sc_btn-mark"></div><div class="sc_btn-mark"></div><div class="sc_btn-mark"></div><div class="sc_btn"><div class="sc_btn-label">Prendre RDV</div></div></a></div>'+
  '<div class="sct-nt">Ordres de grandeur pour orienter votre choix : le montant et les conditions dépendent de votre dossier et de votre banque.</div>';
  var q=function(s){return w.querySelector(s)},cur=1,V={},used=0;
  function push(){if(used++>40)return;var o={article:'financement-tresorerie-pme',situation:S[cur].k};try{if(typeof window.gtag==='function')window.gtag('event','blog_simulator_use',o);else{o.event='blog_simulator_use';(window.dataLayer=window.dataLayer||[]).push(o)}}catch(e){}}
