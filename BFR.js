@@ -25,7 +25,7 @@ function cnt(el,to,fmt){var s=null;function st(ts){if(!s)s=ts;var p=Math.min(1,(
 function sim(){var w=document.createElement('div');w.className='scc sm';w.id='simulateur-bfr';
 var FD=[[1,'Trésorerie aujourd’hui','€',20000,0,1000000,5000],[2,'CA mensuel HT','€',100000,10000,2000000,5000],[3,'Croissance sur 12 mois','%',20,0,150,5],[4,'Marge nette','%',5,-20,60,1],[5,'Délai de paiement clients','jours',60,0,120,5],[6,'Délai de paiement fournisseurs','jours',30,0,90,5],[9,'Factures fournisseurs à payer','€ TTC',24000,0,1000000,1000],[8,'Stocks','€',0,0,1000000,5000]];
 var DF={};FD.forEach(function(x){DF[x[0]]=x[3]});
-var S=[{k:'s6',t:'Être payé sous 48 h sur vos factures',h:'Affacturage négocié pour vous',f:0,fn:function(v){return v},ok:function(){return B0[5]>0},no:'Vos clients paient déjà comptant'},
+var S=[{k:'s6',t:'Être payé sous 48 h sur vos factures',h:'Affacturage négocié pour vous',f:0,fn:function(v){return v},ok:function(v){return B0[5]>10},no:function(){return B0[5]>0?'Vos clients paient déjà très vite':'Vos clients paient déjà comptant'}},
 {k:'s1',t:'Encaisser vos clients 15 jours plus tôt',h:'Facturation immédiate et relances',f:5,fn:function(v){return Math.max(Math.min(v,30),v-15)},ok:function(v){return v>30},no:no30},
 {k:'s2',t:'Payer vos fournisseurs 15 jours plus tard',h:'Délais renégociés',f:6,fn:function(v){return Math.max(v,Math.min(60,v+15))},ok:function(v){return v<60&&B0[7]>0},no:function(){return B0[6]>=60?'Déjà au maximum légal de 60 jours':'Aucune facture fournisseur à payer'}},
 {k:'s5',m:'c',t:'Récupérer le cash qui dort dans vos stocks',h:'Commandes ajustées aux ventes',f:8,fn:function(v){return Math.round(v*.8)},ok:function(v){return v>0},no:'Aucun stock'}];
@@ -49,6 +49,7 @@ function q(s){return w.querySelector(s)}
 function ref(){return {4:B0[4],5:B0[5],6:B0[6],7:ach(),8:B0[8]}}
 function act(){return S.some(function(x){return on[x.k]})}
 function fin(upto){var t=ref();S.some(function(x){if(x.k===upto)return true;if(on[x.k]&&x.f)t[x.f]=x.fn(t[x.f])});return t}
+function cou(T,fa){return on.s6&&fa>0&&T[5]>0?Math.round(fa/.9*30/T[5]*.02):0}
 function fac(T,ca){return on.s6?.45*vf()*ca*T[5]/30:0}
 function md(R,T){var ca0=Math.max(1,B0[2]),g=Math.pow(1+B0[3]/100,1/12),r=[B0[1]],cum=0,sav=0;
 function bf(ca,f,p){return BF(ca,{5:f(5),6:f(6),7:p,8:f(8)})}
@@ -86,12 +87,12 @@ if(neg)txt='Votre BFR serait négatif : <em>'+E(b1)+'</em> dans 12 mois. Vos cli
 else txt='<span class="bk-l">Aujourd’hui, <b>'+E(b0)+'</b> sont bloqués dans votre activité. '+(b1-b0>=1?'Dans 12 mois, il faudrait <b class="bk-w">'+E(b1-b0)+' de plus</b>, simplement pour maintenir l’activité.':'Dans 12 mois, ce montant serait le même.')+'</span>'+(R[5]>30?'<span class="bk-l bk-l2">Chaque jour gagné sur le paiement de vos clients vous libérerait donc <b class="bk-j">'+E((TV&&MD=='s'?1:v)*ca12/30)+'</b>.</span>':'');
 if(B0[2]<1)txt='Indiquez votre CA mensuel pour lancer le calcul.';q('#in').innerHTML=nbs(txt);
 var gn=q('#gn'),up=b1-b0;
-if(o&&B0[2]>=1&&(lib>0||fa>0)){var tot=(lib>0?lib:0)+fa;
-gn.className='sm-gn on bk bkB';var li=lib>0?'Votre argent, qui ne serait plus bloqué dans l’activité.':'',av='Sur vos factures, à rembourser quand vos clients vous paient.',T0='La trésorerie que vous pourriez gagner d’ici 12 mois',N='<b class="bk-T">+'+E(tot)+'</b>',c=function(k,m,t){return '<div class="bk-c"><p class="bk-c1"><i class="'+k+'"></i>'+m+'</p><p class="bk-n">'+t+'</p></div>'};
-gn.innerHTML=nbs('<div class="sm-gt">'+T0+'</div><div class="bk-r">'+N+(lib>0?c('l',fa>0?E(lib)+' libérés':'Libérés',li):'')+(fa>0?c('a',lib>0?E(fa)+' avancés':'Avancés',av):'')+'</div>');}else gn.classList.remove('on');
+if(o&&B0[2]>=1&&(lib>0||fa>0)){var cm=cou(T,fa),tot=(lib>0?lib:0)+fa-12*cm;
+gn.className='sm-gn on bk bkB';var li=lib>0?'Votre argent, qui ne serait plus bloqué dans l’activité.':'',av='À rembourser quand vos clients vous paient.<br><b>- '+E(12*cm)+'</b> de coût sur 12 mois.',T0='La trésorerie que vous pourriez gagner d’ici 12 mois',N='<b class="bk-T">+'+E(tot)+'</b>',c=function(k,m,t){return '<div class="bk-c"><p class="bk-c1"><i class="'+k+'"></i>'+m+'</p><p class="bk-n">'+t+'</p></div>'};
+gn.innerHTML=nbs('<div class="sm-gt">'+T0+'</div><div class="bk-r">'+N+(lib>0?c('l',fa>0?E(lib)+' libérés':'Libérés',li):'')+(fa>0?c('a',E(fa)+' avancés',av):'')+'</div>');}else gn.classList.remove('on');
 
 var rows=[];S.forEach(function(x){if(!on[x.k])return;var a=fin(x.k),b={};for(var i in a)b[i]=a[i];if(x.f)b[x.f]=x.fn(a[x.f]);var gg=x.k=='s6'?fa:bf(ca12,a)-bf(ca12,b),d='';
-d=x.k=='s6'?'Un financeur spécialisé, souvent filiale d’une banque, vous avancerait environ 90 % de vos factures sous 48 h. Le jour où vos clients vous paieraient, vous rembourseriez cette avance, avec les intérêts et les frais\u00a0: environ '+E(.02*.5*v*ca12)+' par mois. Nous mettrions plusieurs financeurs en concurrence pour les négocier.<b class="bk-g">Bonne nouvelle : ce calcul compte la moitié de vos factures. On pourrait en faire financer jusqu’à 100 %, soit '+E(2*fac(T,ca12))+' avancés.</b>':x.k=='s1'?'Facturer dès la livraison, relancer avant l’échéance, régler vite les litiges.':x.k=='s2'?'Négocier fournisseur par fournisseur, dans la limite légale de 60 jours.':'Repérer les références qui tournent le moins, puis ajuster vos commandes à vos ventes.';
+d=x.k=='s6'?'Un financeur spécialisé, souvent filiale d’une banque, vous avancerait environ 90 % de vos factures sous 48 h. Le jour où vos clients vous paieraient, vous rembourseriez cette avance, avec les intérêts et les frais\u00a0: environ '+E(cou(T,fa))+' par mois. Nous mettrions plusieurs financeurs en concurrence pour les négocier.<b class="bk-g">Bonne nouvelle : ce calcul compte la moitié de vos factures. On pourrait en faire financer jusqu’à 100 %, soit '+E(2*fac(T,ca12))+' avancés.</b>':x.k=='s1'?'Facturer dès la livraison, relancer avant l’échéance, régler vite les litiges.':x.k=='s2'?'Négocier fournisseur par fournisseur, dans la limite légale de 60 jours.':'Repérer les références qui tournent le moins, puis ajuster vos commandes à vos ventes.';
 rows.push([x.t,act()&&S.filter(function(z){return on[z.k]}).length>1?(x.k=='s6'?E(gg)+' avancés':'+'+E(gg)):'',d])});q('#ls').innerHTML=nbs(sc5L('',rows));q('#hy').style.display=rows.length?'':'none';
 calx(R,T,o,fa)}
 function calx(R,T,o,fa){var E=function(n){return '<span style="white-space:nowrap">'+E0(n)+'</span>'};var ca0=Math.max(1,B0[2]),g=B0[3],ca12=ca0*(1+g/100),v=vf(),sv0=TV&&MD=='s',ah=R[7]/100*ca0,b0=BF(ca0,R),b1=BF(ca12,R);
@@ -112,13 +113,13 @@ if(on.s1&&T[5]<R[5]){cp.push(mn/30*(R[5]-T[5]));L3.push(B('Encaisser plus tôt',
 if(on.s2&&T[6]>R[6]){var dj=T[6]-R[6],am=v*ah*ca12/ca0;cp.push(am/30*dj);if(R[6]>0)L3.push(B('Vos fournisseurs dans 12 mois',E(d0)+' à payer'+GR+' = '+E(am*R[6]/30)),B('Payer plus tard',E(am*R[6]/30)+' ÷ '+P1(R[6])+' jours de délai actuel × '+P1(dj)+' jours de plus = '+E(am/30*dj)));
 else{if(!TV)L3.push(B('Vos achats par mois',E(ca0)+' de CA × '+V2(R[7])+' % = '+E(ah)));L3.push(B('Vos achats par mois dans 12 mois',E(ah)+' × '+V2(1+g/100)+' de croissance'+(TV?' × 1,2 de TVA':'')+' = '+E(am)),B('Payer plus tard',E(am)+' ÷ 30 jours × '+P1(dj)+' jours = '+E(am/30*dj)))}}
 if(on.s5&&T[8]<R[8]){var k2=R[8]*ca12/ca0;cp.push((R[8]-T[8])*ca12/ca0);L3.push(B('Vos stocks dans 12 mois',E(R[8])+GR+' = '+E(k2)),B('Réduire vos stocks',E(k2)+' × 20 % = '+E((R[8]-T[8])*ca12/ca0)))}
-if(on.s6){var cr=fm*T[5]/30,f5=.45*cr;
+if(on.s6){var cm=cou(T,fa),cr=fm*T[5]/30,f5=.45*cr;
 L2=[B('Vos factures en attente dans 12 mois',E(fm)+' '+fp+' × '+P1(T[5])+J+E(cr)),B('Avance sur la moitié',E(cr)+' × 50 % × 90 % avancés = '+E(f5))];
 if(fa<f5-1)L2.push(B('Limite : l’avance ne dépasserait pas votre BFR restant',li>=1?E(b1)+' - '+E(li)+' libérés = '+E(fa):E(fa)));
-L2.push(B('Avance sur 100 %',E(cr)+' × 90 % avancés = '+E(2*f5)),B('Coût, intérêts et frais compris',E(fm)+' × 50 % × 2 % = '+E(.01*fm)+' par mois, non déduit des montants affichés'));
+L2.push(B('Avance sur 100 %',E(cr)+' × 90 % avancés = '+E(2*f5)),B('Coût par mois, intérêts et frais compris',(fa<f5-1?E(fa)+' ÷ 90 % ÷ '+P1(T[5])+' jours × 30':E(fm)+' × 50 %')+' × 2 % = '+E(cm)),B('Coût sur 12 mois',E(cm)+' × 12 = '+E(12*cm)+', déduit de la trésorerie gagnée'));
 if(T[5]<R[5])L2.push(B('Sans encaisser plus tôt',E(fm)+' × '+P1(R[5])+' jours ÷ 30 × 50 % × 90 % = '+E(.45*fm*R[5]/30)+' d’avance. Vos clients paieraient plus tôt, il resterait donc moins de factures à avancer'))}
 if(cp.length>1)L4.push(B('Montant libéré',cp.map(E).join(' + ')+' = '+E(li)));
-if(li>=1&&fa>0)L4.push(B('Trésorerie en plus',E(li)+' libérés + '+E(fa)+' avancés = '+E(li+fa)));
+if(fa>0)L4.push(B('Trésorerie en plus',(li>=1?E(li)+' libérés + ':'')+E(fa)+' avancés - '+E(12*cm)+' de coût = '+E(li+fa-12*cm)));
 if(b1>0)L4.push(B('Resteraient bloqués',E(b1)+(li>=1?' - '+E(li)+' libérés':'')+(fa>0?' - '+E(fa)+' avancés':'')+' = '+E(b1-li-fa)))}
 var h='<p>Tout part des chiffres que vous avez indiqués : CA, croissance, délais, factures fournisseurs'+(MD=='c'?', stocks':'')+'. Un mois compte 30 jours.</p>'+G('Votre BFR aujourd’hui',L0)+G('Votre BFR dans 12 mois',L1)+G('Vos délais'+(MD=='c'?' et vos stocks':''),L3)+G('L’affacturage',L2)+G('Le résultat',L4);
 q('#smx').innerHTML=h.replace(/ (?=%)/g,'\u00a0')}
